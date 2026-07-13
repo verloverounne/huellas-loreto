@@ -1,2 +1,3 @@
-# huellas-loreto
-Proyecto de documentación y experiencias digitales - Huellas Loreto
+# Huellas Loreto
+
+Proyecto de documentación y experiencias digitales para el sitio Huellas Loreto.

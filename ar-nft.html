@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huellas — Realidad Aumentada</title>
+  <script src="https://cdn.jsdelivr.net/gh/aframevr/aframe@1.4.0/dist/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar-nft.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+    #ui-overlay {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(92,58,30,0.93);
+      color: #F5E6C8; padding: 18px 24px;
+      border-radius: 14px; max-width: 340px; width: 90%;
+      font-family: 'Georgia', serif; font-size: 15px;
+      display: none; z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    #ui-overlay h3 { margin: 0 0 8px 0; font-size: 17px; color: #F5E6C8; }
+    #ui-overlay .guarani { font-style: italic; font-size: 13px; color: #D4B896; margin-top: 6px; }
+    #btn-cerrar {
+      background: #F5E6C8; color: #5C3A1E;
+      border: none; padding: 8px 20px;
+      border-radius: 8px; cursor: pointer;
+      margin-top: 12px; font-size: 14px; width: 100%;
+    }
+    #instruccion {
+      position: fixed; top: 20px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.7);
+      color: white; padding: 10px 20px;
+      border-radius: 20px; font-size: 14px;
+      font-family: sans-serif; z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div id="instruccion">📷 Apuntá la cámara a la escultura o pieza</div>
+
+  <div id="ui-overlay">
+    <h3 id="ui-nombre"></h3>
+    <p id="ui-descripcion"></p>
+    <p class="guarani" id="ui-guarani"></p>
+    <button id="btn-cerrar" onclick="cerrarOverlay()">✓ Desbloquear huella</button>
+  </div>
+
+  <a-scene
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; colorManagement: true"
+    embedded
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;">
+
+    <!-- MARCADOR 1: Cacique Blas Chapay -->
+    <a-nft
+      type="nft"
+      url="https://TU-PROYECTO.supabase.co/storage/v1/object/public/markers/blas-chapay"
+      smooth="true" smoothCount="10" smoothTolerance="0.01" smoothThreshold="5"
+      id="nft-chapay"
+    >
+      <a-plane position="0 0 0" rotation="-90 0 0" width="1.5" height="0.8"
+        color="#5C3A1E" opacity="0.9">
+        <a-text value="Cacique Blas Chapay\n1787 — Corpus, Misiones\nCo-fundador de Loreto"
+          align="center" color="#F5E6C8" width="1.4" position="0 0 0.01"></a-text>
+      </a-plane>
+      <a-text value="🐾" position="0 1 0" scale="1.5 1.5 1.5"></a-text>
+    </a-nft>
+
+    <!-- MARCADOR 2: Comandante Guayaré -->
+    <a-nft
+      type="nft"
+      url="https://TU-PROYECTO.supabase.co/storage/v1/object/public/markers/guayare"
+      smooth="true" smoothCount="10"
+      id="nft-guayare"
+    >
+      <a-plane position="0 0 0" rotation="-90 0 0" width="1.5" height="0.8"
+        color="#5C3A1E" opacity="0.9">
+        <a-text value="Comandante Guayaré\nComandante del éxodo de 1817\nFundador de Loreto"
+          align="center" color="#F5E6C8" width="1.4" position="0 0 0.01"></a-text>
+      </a-plane>
+      <a-text value="🐾" position="0 1 0" scale="1.5 1.5 1.5"></a-text>
+    </a-nft>
+
+    <!-- MARCADOR 3: Paí Pajarito -->
+    <a-nft
+      type="nft"
+      url="https://TU-PROYECTO.supabase.co/storage/v1/object/public/markers/pai-pajarito"
+      smooth="true" smoothCount="10"
+      id="nft-pajarito"
+    >
+      <a-plane position="0 0 0" rotation="-90 0 0" width="1.5" height="0.8"
+        color="#5C3A1E" opacity="0.9">
+        <a-text value="Paí Pajarito\nFrancisco Regis Ortiz\nPrimer sacerdote de Loreto"
+          align="center" color="#F5E6C8" width="1.4" position="0 0 0.01"></a-text>
+      </a-plane>
+      <a-text value="🐾" position="0 1 0" scale="1.5 1.5 1.5"></a-text>
+    </a-nft>
+
+    <!-- MARCADOR 4: Virgen de Loreto -->
+    <a-nft
+      type="nft"
+      url="https://TU-PROYECTO.supabase.co/storage/v1/object/public/markers/virgen-loreto"
+      smooth="true" smoothCount="10"
+      id="nft-virgen"
+    >
+      <a-plane position="0 0 0" rotation="-90 0 0" width="1.5" height="0.8"
+        color="#C9A84C" opacity="0.9">
+        <a-text value="La Virgen de Loreto\nSiglo XVII–XVIII\nTaller misional guaraní"
+          align="center" color="#2C1810" width="1.4" position="0 0 0.01"></a-text>
+      </a-plane>
+      <a-text value="🐾" position="0 1 0" scale="1.5 1.5 1.5"></a-text>
+    </a-nft>
+
+    <a-camera></a-camera>
+  </a-scene>
+
+  <script>
+    const contenidos = {
+      'nft-chapay': {
+        nombre: 'Cacique Blas Chapay',
+        descripcion: 'Líder guaraní nacido en 1787 en Corpus, Misiones. Principal conductor del éxodo de 1817, que llevó a 800 personas desde Misiones hasta el territorio correntino donde fundaron el actual Loreto.',
+        guarani: 'Blas Chapay — mburuvicha guaraní, ñande tetã mbojeha'
+      },
+      'nft-guayare': {
+        nombre: 'Comandante Guayaré',
+        descripcion: 'Comandante de Armas del éxodo de 1817. Organizó la protección y la logística del camino desde Misiones. Su apellido guaraní todavía existe en la región.',
+        guarani: 'Guayaré — mburuvicha ñorairõ, ñande ñe\'ẽ rekove'
+      },
+      'nft-pajarito': {
+        nombre: 'Paí Pajarito',
+        descripcion: 'Francisco Regis Ortiz. Sacerdote que acompañó el éxodo y ofició la primera misa en el nuevo asentamiento. "Paí Pajarito" significa "padre pajarito" en guaraní.',
+        guarani: 'Paí Pajarito — "Paí" ha\'e pa\'i, "Pajarito" ha\'e guyraitý'
+      },
+      'nft-virgen': {
+        nombre: 'La Virgen de Loreto',
+        descripcion: 'Imagen tallada en madera por artesanos guaraníes en el período misional. La advocación mariana que da nombre al pueblo. Pieza central del Museo de Arte Sacro.',
+        guarani: 'Túpã sy Loreto — ñande ypykué ñe\'ẽ rekove misional rupi'
+      }
+    };
+
+    document.querySelectorAll('a-nft').forEach(marker => {
+      marker.addEventListener('markerFound', () => {
+        const data = contenidos[marker.id];
+        if (data) {
+          document.getElementById('ui-nombre').textContent = data.nombre;
+          document.getElementById('ui-descripcion').textContent = data.descripcion;
+          document.getElementById('ui-guarani').textContent = data.guarani;
+          document.getElementById('ui-overlay').style.display = 'block';
+          document.getElementById('instruccion').style.display = 'none';
+        }
+      });
+    });
+
+    function cerrarOverlay() {
+      document.getElementById('ui-overlay').style.display = 'none';
+      document.getElementById('instruccion').style.display = 'block';
+      // En versión integrada: registrar huella desbloqueada en Supabase aquí
+    }
+  </script>
+</body>
+</html>
